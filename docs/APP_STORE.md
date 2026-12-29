@@ -91,3 +91,15 @@ How to test: tap Continue, allow access to photos, swipe a card left (To delete)
 The app has no network code, ads, analytics or third-party SDKs. It stores only photo identifiers and the date of each choice, on the device. Source code: https://github.com/DCDie/swipoteka
 
 What sets it apart: it is completely free with no limits, collects no data, and its source code is public.
+
+## Автовыпуск в App Store
+
+`.github/workflows/appstore.yml` сам прогоняет тесты, собирает, подписывает, загружает и отправляет версию на проверку; после одобрения она публикуется автоматически.
+
+- **Когда запускается:** пуш в main с изменениями в `PhotosSwipe/`, `PhotosSwipe.xcodeproj/` или `Info.plist`; раз в день по расписанию; вручную.
+- **Выпускает, только если** с последнего тега `appstore-v*` менялся код приложения (`PhotosSwipe/`, `PhotosSwipe.xcodeproj/`, `Info.plist`). Пока тега нет, код считается изменённым. Версия: патч опубликованной +1 (1.0 → 1.0.1), в репозиторий ничего не коммитится. Номер билда — дата и время UTC.
+- **Идёт проверка** (или ждёт выпуска, обрабатывается): ничего не трогает, ежедневный запуск повторит.
+- **Отклонено** (или у черновика уже выбран билд): останавливается с предупреждением. Разберитесь и запустите вручную с `force` — пойдёт та же версия. Если App Store Connect всё ещё держит прошлую заявку («Unresolved Issues»), сначала отмените её там.
+- **Вручную:** Actions → App Store → Run workflow. `dry_run` (включён по умолчанию) собирает и проверяет ipa без загрузки; `force` — выпустить без изменений в коде; `dry_run` + `force` работает и во время проверки.
+- **«Что нового»:** «Исправления ошибок и улучшения.» / «Bug fixes and improvements.» Свой текст — `fastlane/release_notes/<locale>.txt` (`ru.txt`, `en-US.txt`), берётся, если файл менялся после последнего тега.
+- **Секреты** (окружение `appstore` в настройках GitHub): `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (весь текст файла .p8). Ключ App Store Connect API нужен с ролью **Admin**: без неё облачная подпись не работает. Без секретов запуск зелёный и ничего не делает.
