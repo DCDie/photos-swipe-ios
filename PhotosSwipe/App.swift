@@ -44,12 +44,13 @@ struct RootView: View {
         Group {
             if library.authorized {
                 NavigationStack { DeckView() }
-                    // снаружи: внутри стека он делал «Оставленные» и «К удалению» пустыми после перезапуска (iOS 27.3)
-                    .fullScreenCover(item: $library.viewing) { ViewerView(asset: $0) }
             } else {
                 AccessView()
             }
         }
+        // на уровне Group: внутри стека «Оставленные» и «К удалению» были пустыми после перезапуска,
+        // а на самом стеке экран оставался чёрным сразу после выдачи доступа (iOS 27.3)
+        .fullScreenCover(item: $library.viewing) { ViewerView(asset: $0) }
         .foregroundStyle(Theme.text)
         .alert("Внимание", isPresented: Binding(get: { library.problem != nil }, set: { if !$0 { library.problem = nil } })) {
             Button("Понятно", role: .cancel) {}
