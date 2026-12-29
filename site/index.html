@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-title-en="Swipoteka: free photo sorting by swipe" data-title-ru="Swipoteka: разбор фото свайпами">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swipoteka: free photo sorting by swipe</title>
+<meta name="description" content="Swipe left to delete, right to keep. A free iPhone app with no ads, no account and no analytics.">
+<meta name="theme-color" content="#0d0f12">
+<link rel="icon" type="image/png" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+</head>
+<body>
+<header class="wrap">
+<a class="brand" href="./"><img src="img/icon-64.png" width="32" height="32" alt="">Swipoteka</a>
+<nav>
+<a href="#support"><span lang="en">Support</span><span lang="ru">Поддержка</span></a>
+<span class="lang needs-js"><button type="button" data-set-lang="en">EN</button> <button type="button" data-set-lang="ru">RU</button></span>
+</nav>
+</header>
+<main class="wrap">
+<div class="hero">
+<div>
+<h1><span lang="en">Sort your photos by swiping</span><span lang="ru">Разбирайте фото свайпами</span></h1>
+<p class="lead"><span lang="en">Swipe left to delete, right to keep. A free app for iPhone, iOS 17 or later.</span><span lang="ru">Влево — удалить, вправо — оставить. Бесплатное приложение для iPhone с iOS 17 и новее.</span></p>
+<p class="store"><span lang="en">Coming soon to the App Store</span><span lang="ru">Скоро в App Store</span></p>
+<p><a href="https://github.com/DCDie/swipoteka"><span lang="en">Source code on GitHub</span><span lang="ru">Исходный код на GitHub</span></a></p>
+</div>
+<div class="demo">
+<div class="stage">
+<div class="photo under p1" aria-hidden="true"></div>
+<div class="photo top p0" tabindex="0" role="group" aria-labelledby="hint">
+<span class="stamp keep" aria-hidden="true"><span lang="en">KEEP</span><span lang="ru">ОСТАВИТЬ</span></span>
+<span class="stamp del" aria-hidden="true"><span lang="en">DELETE</span><span lang="ru">УДАЛИТЬ</span></span>
+</div>
+</div>
+<div class="needs-js">
+<div class="actions">
+<button type="button" class="no" data-swipe="-1"><span lang="en">Delete</span><span lang="ru">Удалить</span></button>
+<button type="button" class="yes" data-swipe="1"><span lang="en">Keep</span><span lang="ru">Оставить</span></button>
+</div>
+<p class="muted" id="hint"><span lang="en">Try it: drag the card, or use the buttons or arrow keys.</span><span lang="ru">Попробуйте: потяните карточку, нажмите кнопку или стрелки на клавиатуре.</span></p>
+<p aria-live="polite" aria-atomic="true"><span lang="en">Kept: <b data-count="keep">0</b> · To delete: <b data-count="del">0</b></span><span lang="ru">Оставлено: <b data-count="keep">0</b> · К удалению: <b data-count="del">0</b></span></p>
+</div>
+</div>
+</div>
+
+<section class="block">
+<h2><span lang="en">Free, with nothing hidden</span><span lang="ru">Бесплатно и без подвоха</span></h2>
+<ul>
+<li><span lang="en">No ads, subscription or swipe limit.</span><span lang="ru">Нет рекламы, подписки и лимита свайпов.</span></li>
+<li><span lang="en">No account and no analytics.</span><span lang="ru">Нет регистрации и аналитики.</span></li>
+<li><span lang="en">The app has no network code of its own. Originals stored in iCloud are loaded by iOS.</span><span lang="ru">Своего сетевого кода в приложении нет. Оригиналы из iCloud загружает сама iOS.</span></li>
+<li><span lang="en">The source code is open.</span><span lang="ru">Исходный код открыт.</span></li>
+</ul>
+</section>
+
+<section class="block">
+<h2><span lang="en">How it works</span><span lang="ru">Как это работает</span></h2>
+<ul>
+<li><span lang="en">Photos and videos come up in random order, so sorting doesn’t start with the same old month every time.</span><span lang="ru">Фото и видео идут в случайном порядке, поэтому разбор не начинается каждый раз с одного и того же старого месяца.</span></li>
+<li><span lang="en">Tap a card to open the photo full screen and zoom in, or to play the video.</span><span lang="ru">Нажмите на карточку, чтобы открыть фото на весь экран и увеличить или посмотреть видео.</span></li>
+<li><span lang="en">Changed your mind? Undo brings the last photo back.</span><span lang="ru">Передумали? Отмена вернёт последний снимок.</span></li>
+<li><span lang="en">Your choices are saved, so you can stop at any time and continue later.</span><span lang="ru">Решения сохраняются: можно прерваться и продолжить позже.</span></li>
+<li><span lang="en">You can also give access to selected photos only.</span><span lang="ru">Можно открыть доступ только к выбранным фото.</span></li>
+</ul>
+</section>
+
+<section class="block">
+<h2><span lang="en">Nothing is deleted by accident</span><span lang="ru">Ничего не удалится случайно</span></h2>
+<ul>
+<li><span lang="en">A left swipe only puts the photo on the To delete list.</span><span lang="ru">Свайп влево только добавляет снимок в список «К удалению».</span></li>
+<li><span lang="en">Look through the list, put back anything you want to keep, then delete everything at once.</span><span lang="ru">Просмотрите список, верните нужное и удалите остальное одним разом.</span></li>
+<li><span lang="en">iOS asks you to confirm, and deleted items stay in Recently Deleted in the Photos app for up to 30 days.</span><span lang="ru">iOS попросит подтверждение, а удалённое до 30 дней лежит в «Недавно удалённых» в приложении «Фото».</span></li>
+</ul>
+</section>
+
+<section class="block" id="support">
+<h2><span lang="en">Support</span><span lang="ru">Поддержка</span></h2>
+<p><span lang="en">Found a bug or have a question?</span><span lang="ru">Нашли ошибку или есть вопрос?</span> <a href="https://github.com/DCDie/swipoteka/issues"><span lang="en">Open an issue on GitHub</span><span lang="ru">Напишите в GitHub Issues</span></a>.</p>
+<div class="faq">
+<div>
+<h3><span lang="en">Where do deleted photos go, and how do I get them back?</span><span lang="ru">Куда попадают удалённые фото и как их вернуть?</span></h3>
+<p lang="en">To Recently Deleted in the Photos app, for up to 30 days. Open it, select the photos or videos and tap Recover. If you use iCloud Photos, deleting and recovering apply to all your devices.</p><p lang="ru">В «Недавно удалённые» в приложении «Фото», на срок до 30 дней. Откройте этот альбом, выберите фото или видео и нажмите «Восстановить». Если включены «Фото iCloud», удаление и восстановление действуют на всех ваших устройствах.</p>
+</div>
+<div>
+<h3><span lang="en">Do my photos leave the phone?</span><span lang="ru">Покидают ли мои фото телефон?</span></h3>
+<p lang="en">Swipoteka does not send them anywhere. It has no server and no network code of its own.</p><p lang="ru">Swipoteka их никуда не отправляет. У приложения нет ни сервера, ни своего сетевого кода.</p>
+</div>
+<div>
+<h3><span lang="en">Why does a photo need the internet to load?</span><span lang="ru">Почему для загрузки фото нужен интернет?</span></h3>
+<p lang="en">With iCloud Photos, the original may be stored only in iCloud. iOS downloads it when the app asks to show it.</p><p lang="ru">Если включены «Фото iCloud», оригинал может храниться только в iCloud. iOS скачивает его, когда приложению нужно его показать.</p>
+</div>
+<div>
+<h3><span lang="en">How do I change access to selected photos?</span><span lang="ru">Как изменить доступ к выбранным фото?</span></h3>
+<p lang="en">With limited access, tap Choose more in the app. You can also open iOS Settings, then Privacy &amp; Security, Photos, Swipoteka, and change the selection or allow full access.</p><p lang="ru">При ограниченном доступе нажмите в приложении «Выбрать ещё». Или откройте в Настройках iOS «Конфиденциальность и безопасность» → «Фото» → Swipoteka и измените выбор либо разрешите полный доступ.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="wrap">
+<a href="./">Swipoteka</a> · <a href="privacy.html"><span lang="en">Privacy</span><span lang="ru">Конфиденциальность</span></a> · <a href="./#support"><span lang="en">Support</span><span lang="ru">Поддержка</span></a> · <a href="https://github.com/DCDie/swipoteka">GitHub</a>
+</footer>
+</body>
+</html>

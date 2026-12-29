@@ -89,9 +89,16 @@ struct LoadError: View {
     }
 }
 
+extension Locale {
+    /// Язык, на котором показано приложение, с регионом телефона: даты не расходятся с текстом.
+    static var app: Locale {
+        Locale(languageCode: .init(Bundle.main.preferredLocalizations.first ?? "en"), languageRegion: Locale.current.region)
+    }
+}
+
 extension PHAsset {
     var dateText: String {
-        creationDate?.formatted(.dateTime.day().month(.wide).year().locale(Locale(identifier: "ru_RU"))) ?? ""
+        creationDate?.formatted(.dateTime.day().month(.wide).year().locale(.app)) ?? ""
     }
 
     var durationText: String {
@@ -99,6 +106,6 @@ extension PHAsset {
     }
 
     var accessibilityText: String {
-        [mediaType == .video ? "Видео \(durationText)" : "Фото", dateText].filter { !$0.isEmpty }.joined(separator: ", ")
+        [mediaType == .video ? String(localized: "Видео \(durationText)") : String(localized: "Фото"), dateText].filter { !$0.isEmpty }.joined(separator: ", ")
     }
 }

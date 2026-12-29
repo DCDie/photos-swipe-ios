@@ -6,7 +6,7 @@ struct PendingView: View {
 
     var body: some View {
         let items = library.pending
-        AssetGrid(assets: items, empty: "Пока нечего удалять", action: "Вернуть в неразобранные", icon: "arrow.uturn.backward") {
+        AssetGrid(assets: items, empty: "Пока нечего удалять", action: String(localized: "Вернуть в неразобранные"), icon: "arrow.uturn.backward") {
             library.takeBack($0.localIdentifier)
         }
         .disabled(library.deleting)
@@ -40,7 +40,7 @@ struct KeptView: View {
     @Environment(Library.self) private var library
 
     var body: some View {
-        AssetGrid(assets: library.kept, empty: "Пока ничего не оставлено", action: "К удалению", icon: "trash") {
+        AssetGrid(assets: library.kept, empty: "Пока ничего не оставлено", action: String(localized: "К удалению"), icon: "trash") {
             library.moveToPending($0.localIdentifier)
         }
         .navigationTitle("Оставленные")
@@ -49,7 +49,7 @@ struct KeptView: View {
 
 struct AssetGrid: View {
     let assets: [PHAsset]
-    let empty: String
+    let empty: LocalizedStringKey
     let action: String
     let icon: String
     let perform: (PHAsset) -> Void
@@ -97,7 +97,7 @@ struct AssetGrid: View {
             }
             .buttonStyle(.plain)
             .padding(4)
-            .accessibilityLabel("\(action): \(asset.accessibilityText)")
+            .accessibilityLabel(Text(verbatim: "\(action): \(asset.accessibilityText)"))
         }
     }
 }

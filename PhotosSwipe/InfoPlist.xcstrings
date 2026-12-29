@@ -1,0 +1,23 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSPhotoLibraryUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Access is needed to show your photos and videos for sorting and to delete the ones you choose."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступ нужен, чтобы показывать ваши фото и видео для разбора и удалять те, что вы выбрали."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

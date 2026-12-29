@@ -29,7 +29,7 @@ struct DeckView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.background)
-        .navigationTitle(library.queue.isEmpty ? "Photos Swipe" : "\(library.queue.count) в очереди")
+        .navigationTitle(library.queue.isEmpty ? appName : String(localized: "\(library.queue.count) в очереди"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
@@ -103,7 +103,7 @@ struct DeckView: View {
         .disabled(flying)
     }
 
-    private func round(_ title: String, _ icon: String, _ color: Color, action: @escaping () -> Void) -> some View {
+    private func round(_ title: LocalizedStringKey, _ icon: String, _ color: Color, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(spacing: 6) {
                 Image(systemName: icon)
@@ -120,7 +120,7 @@ struct DeckView: View {
 
     private var emptyState: some View {
         VStack(spacing: 16) {
-            Text(library.assets.isEmpty ? "Фото не найдены" : "Всё разобрано").font(.title2)
+            (library.assets.isEmpty ? Text("Фото не найдены") : Text("Всё разобрано")).font(.title2)
             if !library.pending.isEmpty {
                 NavigationLink("К удалению: \(library.pending.count)") { PendingView() }
                     .buttonStyle(.borderedProminent)
@@ -186,7 +186,7 @@ struct CardView: View {
             .contentShape(RoundedRectangle(cornerRadius: 24))
     }
 
-    private func stamp(_ text: String, _ color: Color, angle: Double) -> some View {
+    private func stamp(_ text: LocalizedStringKey, _ color: Color, angle: Double) -> some View {
         Text(text)
             .font(.title2.bold())
             .foregroundStyle(color)

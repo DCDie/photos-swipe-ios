@@ -114,7 +114,7 @@ final class Library: NSObject, PHPhotoLibraryChangeObserver {
             success = true
         } catch PHPhotosError.userCancelled {
         } catch {
-            problem = "Не удалось удалить: \(error.localizedDescription)"
+            problem = String(localized: "Не удалось удалить: \(error.localizedDescription)")
         }
         state.finishDelete(Set(batch.map(\.localIdentifier)), success: success)
         if success { save() }
@@ -132,7 +132,7 @@ final class Library: NSObject, PHPhotoLibraryChangeObserver {
         do {
             try file.save(state)
         } catch {
-            problem = "Не удалось сохранить решения: \(error.localizedDescription)"
+            problem = String(localized: "Не удалось сохранить решения: \(error.localizedDescription)")
         }
     }
 

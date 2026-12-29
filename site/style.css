@@ -1,0 +1,55 @@
+:root { --bg: #0d0f12; --card: #16181c; --border: #23272e; --text: #e6e8eb; --muted: #9aa3af; --blue: #2f6feb; --link: #7ea6ff; --red: #ff5c5c; --green: #34d399; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { overflow-x: clip; }
+body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--text); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow-wrap: break-word; }
+/* язык: без скрипта виден английский */
+html:not(.ru) body [lang=ru], html.ru body [lang=en], html:not(.js) .needs-js { display: none !important; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.1; margin: 0 0 16px; }
+h2 { font-size: 1.5rem; margin: 0 0 12px; }
+h3 { font-size: 1.05rem; margin: 0 0 6px; }
+p { margin: 0 0 12px; }
+ul { margin: 0; padding-left: 1.2em; }
+li { margin-bottom: 8px; }
+.muted, footer { color: var(--muted); }
+header, header .brand, nav { display: flex; align-items: center; gap: 12px; }
+header.wrap { justify-content: space-between; flex-wrap: wrap; padding-top: 16px; padding-bottom: 16px; }
+.brand { font-weight: 700; color: var(--text); text-decoration: none; }
+.brand img { border-radius: 8px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; }
+button { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 999px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+.lang button { padding: 0 14px; }
+.lang button[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+.hero { display: grid; gap: 36px; padding: 24px 0 56px; }
+@media (min-width: 820px) { .hero { grid-template-columns: 1.1fr 1fr; align-items: center; } }
+.lead { font-size: 1.2rem; color: var(--muted); }
+.store { display: inline-block; border: 1px dashed var(--muted); border-radius: 12px; padding: 10px 18px; margin: 8px 0 16px; }
+
+.demo { text-align: center; min-width: 0; }
+.stage { position: relative; width: min(100%, 320px); aspect-ratio: 3 / 4; margin: 0 auto; }
+.photo { position: absolute; inset: 0; border-radius: 24px; border: 1px solid var(--border); overflow: hidden; }
+.under { transform: scale(.95); filter: brightness(.7); }
+.top { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.top.anim { transition: transform .22s ease-in; }
+.p0 { background: radial-gradient(circle at 72% 24%, #ffe29a 0 9%, transparent 10%), linear-gradient(170deg, transparent 58%, #5b3b6e 59% 72%, #2b2147 73%), linear-gradient(#3b6fb6, #f29a76 62%); }
+.p1 { background: radial-gradient(ellipse at 20% 100%, #1f6b4a 0 38%, transparent 39%), radial-gradient(ellipse at 85% 105%, #2f8f5b 0 45%, transparent 46%), linear-gradient(#7cc6e8, #d9f1e4); }
+.p2 { background: radial-gradient(circle at 50% 42%, #ffd166 0 12%, #ef476f 13% 30%, transparent 31%), linear-gradient(135deg, #14532d, #0f766e); }
+.p3 { background: radial-gradient(circle at 25% 20%, #fff 0 1%, transparent 1.5%), radial-gradient(circle at 68% 12%, #fff 0 .8%, transparent 1.3%), radial-gradient(circle at 80% 40%, #fff 0 1%, transparent 1.5%), linear-gradient(transparent 64%, #0b1f3a 65%), linear-gradient(#0b1026, #4c3f91); }
+.stamp { position: absolute; top: 18px; padding: 4px 14px; border: 3px solid; border-radius: 10px; background: rgb(13 15 18 / .8); font-size: 1.35rem; font-weight: 800; opacity: 0; }
+.keep { left: 18px; color: var(--green); transform: rotate(-10deg); }
+.del { right: 18px; color: var(--red); transform: rotate(10deg); }
+.actions { display: flex; justify-content: center; gap: 16px; margin: 18px 0 8px; }
+.actions .no { color: var(--red); }
+.actions .yes { color: var(--green); }
+.demo p { font-size: .95rem; }
+
+section.block { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px; margin-bottom: 20px; }
+.faq { margin-top: 20px; }
+.faq div { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px; }
+.doc { max-width: 720px; }
+footer.wrap { padding-top: 24px; padding-bottom: 40px; font-size: .95rem; }
+
+@media (prefers-reduced-motion: reduce) { .top.anim { transition: none; } }

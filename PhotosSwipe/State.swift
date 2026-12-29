@@ -69,16 +69,16 @@ struct StateFile {
         } catch CocoaError.fileReadNoSuchFile {
             return (SwipeState(), true, nil)
         } catch {
-            return (SwipeState(), false, "Не удалось прочитать сохранённые решения. Новые решения не сохраняются.")
+            return (SwipeState(), false, String(localized: "Не удалось прочитать сохранённые решения. Новые решения не сохраняются."))
         }
         if let state = try? JSONDecoder().decode(SwipeState.self, from: data) { return (state, true, nil) }
         let aside = url.deletingLastPathComponent()
             .appendingPathComponent("state.broken-\(Int(Date.now.timeIntervalSince1970)).json")
         do {
             try FileManager.default.moveItem(at: url, to: aside)
-            return (SwipeState(), true, "Файл с решениями повреждён. Он сохранён как \(aside.lastPathComponent), разбор начат заново.")
+            return (SwipeState(), true, String(localized: "Файл с решениями повреждён. Он сохранён как \(aside.lastPathComponent), разбор начат заново."))
         } catch {
-            return (SwipeState(), false, "Файл с решениями повреждён. Новые решения не сохраняются.")
+            return (SwipeState(), false, String(localized: "Файл с решениями повреждён. Новые решения не сохраняются."))
         }
     }
 

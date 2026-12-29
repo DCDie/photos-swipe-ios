@@ -15,6 +15,9 @@ enum Theme {
     }
 }
 
+/// Имя приложения задаётся только в INFOPLIST_KEY_CFBundleDisplayName.
+let appName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? ""
+
 @main
 struct PhotosSwipeApp: App {
     @State private var library = Library()
@@ -24,7 +27,6 @@ struct PhotosSwipeApp: App {
         WindowGroup {
             RootView()
                 .environment(library)
-                .environment(\.locale, Locale(identifier: "ru_RU"))
                 .preferredColorScheme(.dark)
                 .tint(Theme.blue)
                 .onChange(of: phase, initial: true) { _, new in
@@ -63,11 +65,11 @@ struct AccessView: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            Text("Photos Swipe").font(.title.bold())
+            Text(appName).font(.title.bold())
             Text("Разбирайте фото и видео свайпами: влево — удалить, вправо — оставить. Для этого нужен доступ к медиатеке. Фото не покидают телефон через это приложение, а удаление всегда подтверждаете вы.")
                 .multilineTextAlignment(.center)
             if library.status == .notDetermined {
-                Button("Разрешить доступ") { Task { await library.requestAccess() } }
+                Button("Продолжить") { Task { await library.requestAccess() } }
                     .buttonStyle(.borderedProminent)
             } else {
                 Text("Доступ к фото запрещён. Разрешите его в Настройках.")
