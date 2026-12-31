@@ -2,7 +2,7 @@
 
 Free photo and video sorting for iPhone: swipe right to keep, left to delete.
 
-Website: https://dcdie.github.io/swipoteka/ · [Privacy](https://dcdie.github.io/swipoteka/privacy.html) · [Support](https://github.com/DCDie/swipoteka/issues)
+Website: https://dcdie.github.io/swipoteka/ · [Android version](https://dcdie.github.io/photos-swipe/) · [Privacy](https://dcdie.github.io/swipoteka/privacy.html) · [Support](https://github.com/DCDie/swipoteka/issues)
 
 - Unsorted items come up in random order; swipe or use the buttons, with undo.
 - Tap a card to open the photo (pinch, double tap) or the video.
