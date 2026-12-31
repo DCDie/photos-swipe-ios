@@ -12,6 +12,12 @@
     root.classList.toggle('ru', next === 'ru');
     document.title = root.dataset[next === 'ru' ? 'titleRu' : 'titleEn'];
     document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.setLang === next));
+    // aria-label и alt спанами не переключить: русский текст в data-ru
+    document.querySelectorAll('[data-ru]').forEach(e => {
+      const a = e.hasAttribute('alt') ? 'alt' : 'aria-label';
+      if (!e.dataset.en) e.dataset.en = e.getAttribute(a);
+      e.setAttribute(a, e.dataset[next]);
+    });
   }
   setLang(lang);
 
@@ -21,67 +27,100 @@
       setLang(b.dataset.setLang);
       try { localStorage.setItem('lang', lang); } catch {}
     }));
-    const card = document.querySelector('.top');
-    if (card) deck(card);
+    if (document.getElementById('stage')) deck();
   });
 
-  function deck(card) {
-    const under = document.querySelector('.under');
-    const keep = card.querySelector('.keep'), del = card.querySelector('.del');
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    const counts = { keep: 0, del: 0 };
-    let index = 0, start = null, dx = 0, busy = false;
+  function deck() {
+    const cards = [['sunset', 'Jul 12', '12 июля'], ['sea', 'Aug 3', '3 августа'], ['cat', 'Sep 19', '19 сентября'], ['city', 'Oct 7', '7 октября'],
+      ['forest', 'May 22', '22 мая'], ['balloons', 'Jun 1', '1 июня'], ['coffee', 'Nov 14', '14 ноября'], ['receipt', 'Nov 28', '28 ноября']];
+    const both = (en, ru) => `<span lang="en">${en}</span><span lang="ru">${ru}</span>`;
+    const stage = document.getElementById('stage'), demo = document.getElementById('demo');
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const n = [0, 0];
+    let next = 0, busy = false, drag = null, touched = false, top, under;
 
-    function show(x) {
-      card.style.transform = reduce.matches ? '' : `translateX(${x}px) rotate(${x / 22}deg)`;
-      const p = Math.min(1, Math.abs(x) / 90);
-      keep.style.opacity = x > 0 ? p : 0;
-      del.style.opacity = x < 0 ? p : 0;
+    function make() {
+      const c = cards[next++ % cards.length], d = document.createElement('div'), src = `img/scenes/${c[0]}.svg`;
+      d.innerHTML = `<img class="blur" alt="" src="${src}"><img class="photo" alt="${lang === 'ru' ? 'Пример фото' : 'Sample photo'}" data-en="Sample photo" data-ru="Пример фото" src="${src}">` +
+        `<div class="cap">${both(c[1], c[2])}</div><div class="tintc"></div><div class="stamp sdel">${both('DELETE', 'УДАЛИТЬ')}</div><div class="stamp skeep">${both('KEEP', 'ОСТАВИТЬ')}</div>`;
+      stage.prepend(d);
+      return d;
     }
-
-    function swipe(dir) {
+    function setUnder(d) {
+      d.className = 'card under';
+      d.setAttribute('aria-hidden', 'true');
+    }
+    function paint(dx, dy) {
+      const p = Math.min(1, Math.abs(dx) / (stage.clientWidth * 0.28)), t = top.querySelector('.tintc');
+      top.style.transform = still.matches ? '' : `translate(${dx}px,${dy / 3}px) rotate(${dx / 22}deg)`;
+      top.querySelector('.sdel').style.opacity = dx < 0 ? p : 0;
+      top.querySelector('.skeep').style.opacity = dx > 0 ? p : 0;
+      t.style.background = dx < 0 ? '#ff5c5c' : '#34d399';
+      t.style.opacity = p * 0.25;
+    }
+    function springBack() {
+      drag = null;
+      stage.classList.add('back');
+      paint(0, 0);
+    }
+    function act(dir) {
       if (busy) return;
-      busy = true;
-      card.classList.add('anim');
-      show(dir * card.offsetWidth * 1.3);
+      busy = touched = true;
+      drag = null;
+      stage.classList.add('back');
+      paint(dir * stage.clientWidth * 1.4, 0);
+      if (!still.matches) under.className = 'card';
+      n[dir < 0 ? 0 : 1]++;
+      demo.querySelectorAll('[data-n]').forEach(b => { b.textContent = n[b.dataset.n]; });
       setTimeout(() => {
-        const kind = dir > 0 ? 'keep' : 'del';
-        counts[kind]++;
-        document.querySelectorAll(`[data-count=${kind}]`).forEach(e => { e.textContent = counts[kind]; });
-        card.classList.remove('anim');
-        index = (index + 1) % 4;
-        card.className = `photo top p${index}`;
-        under.className = `photo under p${(index + 1) % 4}`;
-        show(0);
+        stage.classList.remove('back');
+        top.remove();
+        top = under;
+        top.className = 'card';
+        top.removeAttribute('aria-hidden');
+        under = make();
+        setUnder(under);
         busy = false;
-      }, reduce.matches ? 350 : 230);
+      }, still.matches ? 350 : 220);
     }
+    stage.textContent = '';
+    top = make();
+    top.className = 'card';
+    under = make();
+    setUnder(under);
 
-    card.addEventListener('pointerdown', e => {
-      if (busy || e.button) return;
-      start = e.clientX;
-      dx = 0;
-      card.classList.remove('anim');
-      card.setPointerCapture(e.pointerId);
+    stage.addEventListener('pointerdown', e => {
+      if (busy || drag || e.button > 0 || e.target !== top) return;
+      touched = true;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp };
+      stage.classList.remove('back');
+      top.setPointerCapture(e.pointerId);
     });
-    card.addEventListener('pointermove', e => {
-      if (start === null) return;
-      dx = e.clientX - start;
-      show(dx);
+    stage.addEventListener('pointermove', e => {
+      if (drag && e.pointerId === drag.id) paint(e.clientX - drag.x, e.clientY - drag.y);
     });
-    card.addEventListener('pointerup', () => {
-      if (start === null) return;
-      start = null;
-      if (Math.abs(dx) > Math.min(110, card.offsetWidth * 0.28)) return swipe(Math.sign(dx));
-      card.classList.add('anim');
-      show(0);
+    stage.addEventListener('pointerup', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x, flick = Math.abs(dx) > 40 && e.timeStamp - drag.t < 250;
+      if (flick || Math.abs(dx) > stage.clientWidth * 0.28) act(dx < 0 ? -1 : 1);
+      else springBack();
     });
-    card.addEventListener('pointercancel', () => { start = null; show(0); });
-    card.addEventListener('keydown', e => {
+    stage.addEventListener('pointercancel', springBack);
+    demo.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (b) act(+b.dataset.dir);
+    });
+    document.addEventListener('keydown', e => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (e.altKey || e.ctrlKey || e.metaKey || (e.target !== document.body && !demo.contains(e.target))) return;
+      if (demo.getBoundingClientRect().bottom < 0) return;
       e.preventDefault();
-      swipe(e.key === 'ArrowRight' ? 1 : -1);
+      act(e.key === 'ArrowLeft' ? -1 : 1);
     });
-    document.querySelectorAll('[data-swipe]').forEach(b => b.addEventListener('click', () => swipe(+b.dataset.swipe)));
+    setTimeout(() => {
+      if (touched || still.matches || !top.animate) return;
+      top.animate([{ transform: 'none' }, { transform: 'translateX(-28px) rotate(-3deg)' }, { transform: 'translateX(24px) rotate(2deg)' }, { transform: 'none' }],
+        { duration: 1100, easing: 'ease-in-out' });
+    }, 1800);
   }
 })();
