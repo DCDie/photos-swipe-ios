@@ -28,7 +28,7 @@ concurrency:
 jobs:
   release:
     name: App Store
-    runs-on: macos-26
+    runs-on: xcode-27 # с апреля 2027 Apple принимает только сборки с iOS 27 SDK (ITMS-90725)
     environment: appstore
     timeout-minutes: 90
     defaults:
